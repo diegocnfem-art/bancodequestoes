@@ -23,6 +23,7 @@ export function validarQuestao(q) {
   const o = q.opcoes || {};
   for (const l of ['A', 'B']) if (!txt(o[l])) erros.push(`Alternativa ${l} vazia.`); // C, D e E são opcionais (ex.: Certo/Errado tem só A e B)
   for (const l of ['C', 'D', 'E']) if (/^[-–—.]+$/.test(txt(o[l]))) avisos.push(`Alternativa ${l} é só um traço: deixe vazia.`);
+  if (LETRAS.filter(l => txt(o[l])).length !== 5) avisos.push('Fora do padrão do banco: 5 alternativas (A a E).');
   const marcadas = LETRAS.filter(l => txt(o[l]));
   if (marcadas.length && marcadas.join('') !== LETRAS.slice(0, marcadas.length).join('')) erros.push('Alternativas fora de ordem: há lacuna entre as preenchidas (colunas deslocadas?).');
 

@@ -31,8 +31,13 @@ node scripts/exportar-csv.js                      # cria dist/Banco_Questoes.csv
 ```
 `revisao` guarda pendências (ex.: erro reportado). Vazio = sem pendência.
 
+## Padrões do banco
+- **Sempre 5 alternativas (A a E).** Questões Certo/Errado também usam 5.
+- **IDs sequenciais** (1, 2, 3…), na ordem do banco. A renumeração de 05/12/2026 está em `dados/mapa-ids.json` (ID antigo → novo); o script usado está em `scripts/_padronizar_2026-12.js`.
+- `revisao` marca alternativas criadas na padronização, para conferir.
+
 ## Regras de validação
-**Erros** (a questão não deveria ir ao simulado): pergunta vazia, alternativas A–D vazias, gabarito fora de A–E ou apontando para alternativa vazia, ID inválido/duplicado.
+**Erros** (a questão não deveria ir ao simulado): pergunta vazia, alternativas A e B vazias, lacunas entre alternativas, gabarito fora de A–E ou apontando para alternativa vazia, ID inválido/duplicado.
 **Avisos**: sem série, sem explicação, alternativas repetidas, enunciado cita figura sem `imagemUrl`, itens numerados na mesma linha.
 
 ## Editor online
