@@ -1,5 +1,5 @@
 // Regras de validação compartilhadas entre o editor (navegador) e os scripts (Node).
-export const MATERIAS = ['Língua Portuguesa', 'Matemática'];
+export const MATERIAS = ['Língua Portuguesa', 'Matemática', 'Geografia', 'História', 'Ciências', 'Inglês'];
 export const LETRAS = ['A', 'B', 'C', 'D', 'E'];
 
 const RE_FIGURA = /\b(figura|fig\.|imagem|gr[aá]fico|tabela|mapa|ilustra[cç][aã]o|desenho|malha)\b/i;
@@ -21,7 +21,10 @@ export function validarQuestao(q) {
   else if (!MATERIAS.includes(txt(q.materia))) avisos.push(`Matéria fora do padrão: "${q.materia}".`);
 
   const o = q.opcoes || {};
-  for (const l of ['A', 'B', 'C', 'D']) if (!txt(o[l])) erros.push(`Alternativa ${l} vazia.`);
+  for (const l of ['A', 'B']) if (!txt(o[l])) erros.push(`Alternativa ${l} vazia.`); // C, D e E são opcionais (ex.: Certo/Errado tem só A e B)
+  for (const l of ['C', 'D', 'E']) if (/^[-–—.]+$/.test(txt(o[l]))) avisos.push(`Alternativa ${l} é só um traço: deixe vazia.`);
+  const marcadas = LETRAS.filter(l => txt(o[l]));
+  if (marcadas.length && marcadas.join('') !== LETRAS.slice(0, marcadas.length).join('')) erros.push('Alternativas fora de ordem: há lacuna entre as preenchidas (colunas deslocadas?).');
 
   const r = txt(q.resposta).toUpperCase();
   if (!LETRAS.includes(r)) erros.push('Gabarito precisa ser uma letra de A a E.');

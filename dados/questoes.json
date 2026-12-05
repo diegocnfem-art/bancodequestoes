@@ -2688,27 +2688,6 @@
   "revisao": ""
  },
  {
-  "id": 128,
-  "materia": "Língua Portuguesa",
-  "textoApoio": "Foi na França, durante a Segunda Grande Guerra: um jovem tinha um cachorro que todos os dias, pontualmente, ia esperá-lo voltar do trabalho. Postava-se na esquina... Mas eu avisei que o tempo era de guerra, o jovem foi convocado... O jovem morreu num bombardeio, mas no pequeno coração do cachorro não morreu a esperança...",
-  "pergunta": "Os textos, normalmente, apresentam uma ideia central. Considerando o texto e essa explicação, é correto afirmar que a ideia central do texto é que:",
-  "opcoes": {
-   "A": "as pessoas não se preocupam com os que morrem.",
-   "B": "as pessoas, com o tempo, rapidamente, esquecem-se dos outros.",
-   "C": "os cães são aqueles que verdadeiramente amam.",
-   "D": "os cães são fiéis aos seus donos por serem obrigados.",
-   "E": "o cão, em um ato de dedicação, demonstrou seu amor."
-  },
-  "resposta": "E",
-  "instituicao": "CMT-DF",
-  "ano": "2021",
-  "serie": "6º Ano",
-  "explicacao": "O texto narra a história de um cão que, mesmo após a morte do dono, continua a esperá-lo todos os dias, demonstrando um ato de fidelidade e amor extremo. A ideia central é a dedicação do animal.",
-  "imagemUrl": "",
-  "mapaMentalUrl": "",
-  "revisao": ""
- },
- {
   "id": 129,
   "materia": "Língua Portuguesa",
   "textoApoio": "Foi na França, durante a Segunda Grande Guerra: um jovem tinha um cachorro que todos os dias, pontualmente, ia esperá-lo voltar do trabalho. Postava-se na esquina... Mas eu avisei que o tempo era de guerra, o jovem foi convocado... O jovem morreu num bombardeio, mas no pequeno coração do cachorro não morreu a esperança...",
@@ -4418,8 +4397,8 @@
    "A": "Verdadeiro (C)",
    "B": "Falso (E)",
    "C": "",
-   "D": "-",
-   "E": "-"
+   "D": "",
+   "E": ""
   },
   "resposta": "A",
   "instituicao": "CMT-DF",
@@ -4439,8 +4418,8 @@
    "A": "Verdadeiro (C)",
    "B": "Falso (E)",
    "C": "",
-   "D": "-",
-   "E": "-"
+   "D": "",
+   "E": ""
   },
   "resposta": "B",
   "instituicao": "CMT-DF",
@@ -23893,6 +23872,27 @@
   "ano": "2026",
   "serie": "6º Ano",
   "explicacao": "6 cm",
+  "imagemUrl": "",
+  "mapaMentalUrl": "",
+  "revisao": ""
+ },
+ {
+  "id": 1138,
+  "materia": "Língua Portuguesa",
+  "textoApoio": "Foi na França, durante a Segunda Grande Guerra: um jovem tinha um cachorro que todos os dias, pontualmente, ia esperá-lo voltar do trabalho. Postava-se na esquina... Mas eu avisei que o tempo era de guerra, o jovem foi convocado... O jovem morreu num bombardeio, mas no pequeno coração do cachorro não morreu a esperança...",
+  "pergunta": "Os textos, normalmente, apresentam uma ideia central. Considerando o texto e essa explicação, é correto afirmar que a ideia central do texto é que:",
+  "opcoes": {
+   "A": "as pessoas não se preocupam com os que morrem.",
+   "B": "as pessoas, com o tempo, rapidamente, esquecem-se dos outros.",
+   "C": "os cães são aqueles que verdadeiramente amam.",
+   "D": "os cães são fiéis aos seus donos por serem obrigados.",
+   "E": "o cão, em um ato de dedicação, demonstrou seu amor."
+  },
+  "resposta": "E",
+  "instituicao": "CMT-DF",
+  "ano": "2021",
+  "serie": "6º Ano",
+  "explicacao": "O texto narra a história de um cão que, mesmo após a morte do dono, continua a esperá-lo todos os dias, demonstrando um ato de fidelidade e amor extremo. A ideia central é a dedicação do animal.",
   "imagemUrl": "",
   "mapaMentalUrl": "",
   "revisao": ""
