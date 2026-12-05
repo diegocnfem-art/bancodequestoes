@@ -569,6 +569,9 @@
  {
   "id": 28,
   "materia": "Matemática",
+  "instituicao": "CTPM-RO",
+  "ano": "2025",
+  "serie": "6º Ano",
   "textoApoio": "",
   "pergunta": "O triângulo é uma figura geométrica que possui quantos vértices?",
   "opcoes": {
@@ -579,9 +582,6 @@
    "E": "5,00"
   },
   "resposta": "C",
-  "instituicao": "CTPM-RO",
-  "ano": "2025",
-  "serie": "6º Ano",
   "explicacao": "O triângulo possui 3 lados, 3 ângulos e 3 vértices.",
   "imagemUrl": "",
   "mapaMentalUrl": "",
