@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Banco de Questões — Editor</title>
+<style>
+:root{--p:#2c3e50;--ok:#27ae60;--er:#e74c3c;--wa:#f39c12;--bg:#ecf0f1}
+*{box-sizing:border-box}body{font-family:'Segoe UI',Tahoma,sans-serif;background:var(--bg);margin:0;padding:12px;color:#333}
+.wrap{max-width:1000px;margin:0 auto}header{background:var(--p);color:#fff;padding:14px 18px;border-radius:8px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+h1{font-size:1.2rem;margin:0}button{cursor:pointer;border:0;border-radius:6px;padding:9px 14px;font-weight:600;background:var(--p);color:#fff}
+button.sec{background:#fff;color:var(--p);border:1px solid var(--p)}button.ok{background:var(--ok)}button.er{background:var(--er)}
+.card{background:#fff;border-radius:8px;padding:14px;margin-top:12px;box-shadow:0 1px 3px #0001}
+.filtros{display:flex;flex-wrap:wrap;gap:8px}input,select,textarea{width:100%;padding:8px;border:1px solid #bbb;border-radius:6px;font:inherit}
+.filtros>*{flex:1 1 140px;width:auto}textarea{min-height:70px;resize:vertical}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:7px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
+tr.lin{cursor:pointer}tr.lin:hover{background:#f6f8fa}.tag{display:inline-block;font-size:.72rem;padding:1px 7px;border-radius:9px;color:#fff;margin-right:3px}
+.t-er{background:var(--er)}.t-wa{background:var(--wa)}.t-ok{background:var(--ok)}.hidden{display:none}
+label{display:block;font-weight:600;font-size:.85rem;margin:10px 0 3px}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.opt{display:flex;gap:8px;align-items:center;margin-top:6px}.opt span{font-weight:700;width:18px}.opt input[type=radio]{width:auto}
+.msgs div{padding:6px 10px;border-radius:6px;margin-top:6px;font-size:.88rem}.m-er{background:#fdecea;border-left:4px solid var(--er)}.m-wa{background:#fff6e0;border-left:4px solid var(--wa)}.m-ok{background:#e8f6ee;border-left:4px solid var(--ok)}
+.prev{white-space:pre-wrap;line-height:1.5}.prev img{max-width:100%;margin:8px 0;display:block}.status{font-size:.85rem;margin-top:8px}
+dialog{border:0;border-radius:10px;padding:18px;max-width:560px;width:94%}
+</style>
+</head>
+<body><div class="wrap">
+<header>
+  <h1>📚 Banco de Questões <small id="total"></small></h1>
+  <div><button class="sec" onclick="abrirConfig()">⚙ GitHub</button> <button class="ok" onclick="novaQuestao()">+ Nova</button></div>
+</header>
+
+<div class="card" id="lista-card">
+  <div class="filtros">
+    <input id="f-busca" placeholder="Buscar texto ou ID…" oninput="renderLista()">
+    <select id="f-mat" onchange="renderLista()"><option value="">Matéria</option></select>
+    <select id="f-inst" onchange="renderLista()"><option value="">Banca</option></select>
+    <select id="f-serie" onchange="renderLista()"><option value="">Série</option></select>
+    <select id="f-prob" onchange="renderLista()"><option value="">Todas</option><option value="erro">Com erros</option><option value="aviso">Com avisos</option><option value="revisao">Marcadas p/ revisão</option></select>
+  </div>
+  <div class="status" id="resumo"></div>
+  <div style="overflow-x:auto"><table><thead><tr><th>ID</th><th>Matéria</th><th>Banca</th><th>Pergunta</th><th>Situação</th></tr></thead><tbody id="tbody"></tbody></table></div>
+  <button class="sec" onclick="mais()" id="btn-mais" style="margin-top:8px">Mostrar mais</button>
+</div>
+
+<div class="card hidden" id="edit-card">
+  <h2 id="edit-titulo" style="margin:0 0 4px;font-size:1.1rem"></h2>
+  <div class="row">
+    <div><label>ID</label><input id="e-id" type="number"></div>
+    <div><label>Matéria</label><select id="e-mat"><option>Língua Portuguesa</option><option>Matemática</option></select></div>
+    <div><label>Banca / Instituição</label><input id="e-inst"></div>
+    <div><label>Ano</label><input id="e-ano"></div>
+    <div><label>Série</label><input id="e-serie" placeholder="6º Ano"></div>
+  </div>
+  <label>Texto de apoio</label><textarea id="e-apoio"></textarea>
+  <label>Pergunta</label><textarea id="e-perg"></textarea>
+  <label>Alternativas (marque o gabarito)</label>
+  <div id="e-opts"></div>
+  <label>Explicação / resolução</label><textarea id="e-exp"></textarea>
+  <div class="row">
+    <div><label>Imagem_URL</label><input id="e-img"></div>
+    <div><label>Mapa_Mental_URL</label><input id="e-mapa"></div>
+  </div>
+  <label>Nota de revisão (erro reportado, pendência…)</label><input id="e-rev" placeholder="Vazio = sem pendência">
+  <div class="msgs" id="msgs"></div>
+  <div class="card prev" id="prev" style="background:#fafafa"></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+    <button class="ok" onclick="aplicar()">Aplicar</button>
+    <button class="sec" onclick="fechar()">Voltar</button>
+    <button class="er" onclick="excluir()" id="btn-del">Excluir</button>
+  </div>
+</div>
+
+<div class="card">
+  <b>Salvar alterações</b>
+  <div class="status" id="pend">Nenhuma alteração pendente.</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+    <button onclick="salvarGithub()" class="ok">💾 Salvar no GitHub</button>
+    <button class="sec" onclick="baixarJson()">⬇ Baixar JSON</button>
+    <button class="sec" onclick="baixarCsv()">⬇ Baixar CSV (planilha)</button>
+  </div>
+  <div class="status" id="status"></div>
+</div>
+</div>
+
+<dialog id="dlg">
+  <h3 style="margin-top:0">Conexão com o GitHub</h3>
+  <p style="font-size:.88rem">O token fica <b>somente neste navegador</b> (localStorage) e nunca é enviado a ninguém além do GitHub.
+  Crie um token com acesso apenas a este repositório e permissão <i>Contents: Read and write</i>.</p>
+  <label>Repositório (dono/nome)</label><input id="c-repo" placeholder="diegocnfem-art/bancodequestoes">
+  <label>Token</label><input id="c-token" type="password" autocomplete="off">
+  <div style="display:flex;gap:8px;margin-top:12px"><button class="ok" onclick="salvarConfig()">Guardar</button><button class="sec" onclick="document.getElementById('dlg').close()">Fechar</button>
+  <button class="er" onclick="limparConfig()">Apagar token</button></div>
+</dialog>
+
+<script type="module">
+import { validarQuestao, validarTodas, serieNumero, LETRAS } from './src/validacao.js';
+import { escreverCSV } from './src/csv.js';
+
+const ARQ = 'dados/questoes.json';
+let dados = [], original = '', limite = 40, editando = null, novo = false;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cfg = () => JSON.parse(localStorage.getItem('bq-cfg') || '{}');
+
+async function carregar() {
+  try {
+    const r = await fetch(ARQ + '?t=' + Date.now()); dados = await r.json();
+  } catch { dados = []; $('status').textContent = 'Não consegui carregar ' + ARQ; }
+  original = JSON.stringify(dados);
+  const un = k => [...new Set(dados.map(q => q[k]).filter(Boolean))].sort();
+  $('f-mat').innerHTML = '<option value="">Matéria</option>' + un('materia').map(v => `<option>${esc(v)}</option>`).join('');
+  $('f-inst').innerHTML = '<option value="">Banca</option>' + un('instituicao').map(v => `<option>${esc(v)}</option>`).join('');
+  $('f-serie').innerHTML = '<option value="">Série</option>' + [...new Set(dados.map(q => serieNumero(q.serie)).filter(Boolean))].sort((a,b)=>a-b).map(v => `<option value="${v}">${v}º ano</option>`).join('');
+  renderLista();
+}
+
+const situacao = q => { const r = validarQuestao(q); return { ...r, rev: !!q.revisao }; };
+function filtradas() {
+  const b = $('f-busca').value.trim().toLowerCase(), m = $('f-mat').value, i = $('f-inst').value, s = $('f-serie').value, p = $('f-prob').value;
+  return dados.filter(q => {
+    if (m && q.materia !== m) return false; if (i && q.instituicao !== i) return false;
+    if (s && String(serieNumero(q.serie)) !== s) return false;
+    if (b && !(String(q.id) === b || (q.pergunta + ' ' + q.textoApoio).toLowerCase().includes(b))) return false;
+    if (p) { const st = situacao(q); if (p==='erro' && !st.erros.length) return false; if (p==='aviso' && !st.avisos.length) return false; if (p==='revisao' && !st.rev) return false; }
+    return true;
+  });
+}
+window.renderLista = () => {
+  const f = filtradas(); const rel = validarTodas(dados);
+  $('total').textContent = `(${dados.length})`;
+  $('resumo').textContent = `${f.length} questão(ões) · ${rel.filter(r=>r.erros.length).length} com erro · ${rel.filter(r=>r.avisos.length).length} com aviso`;
+  $('tbody').innerHTML = f.slice(0, limite).map(q => {
+    const st = situacao(q);
+    const tags = (st.erros.length ? `<span class="tag t-er">${st.erros.length} erro</span>` : '') + (st.avisos.length ? `<span class="tag t-wa">${st.avisos.length} aviso</span>` : '') + (st.rev ? `<span class="tag t-wa">revisar</span>` : '') || '<span class="tag t-ok">ok</span>';
+    return `<tr class="lin" onclick="editar(${q.id})"><td>${q.id}</td><td>${esc(q.materia)}</td><td>${esc(q.instituicao)}</td><td>${esc(String(q.pergunta).slice(0,90))}</td><td>${tags}</td></tr>`;
+  }).join('');
+  $('btn-mais').classList.toggle('hidden', f.length <= limite);
+  const mudou = JSON.stringify(dados) !== original;
+  $('pend').textContent = mudou ? '● Há alterações não salvas.' : 'Nenhuma alteração pendente.';
+};
+window.mais = () => { limite += 40; renderLista(); };
+
+function montarOpts(q) {
+  $('e-opts').innerHTML = LETRAS.map(l => `<div class="opt"><span>${l}</span><input type="text" id="o-${l}" value="${esc(q.opcoes?.[l])}"><input type="radio" name="gab" value="${l}" ${q.resposta===l?'checked':''}></div>`).join('');
+  $('e-opts').querySelectorAll('input').forEach(i => i.addEventListener('input', atualizar));
+}
+function lerForm() {
+  return {
+    id: Number($('e-id').value), materia: $('e-mat').value, instituicao: $('e-inst').value.trim(), ano: $('e-ano').value.trim(), serie: $('e-serie').value.trim(),
+    textoApoio: $('e-apoio').value.trim(), pergunta: $('e-perg').value.trim(),
+    opcoes: Object.fromEntries(LETRAS.map(l => [l, $('o-' + l).value.trim()])),
+    resposta: ($('e-opts').querySelector('input[name=gab]:checked') || {}).value || '',
+    explicacao: $('e-exp').value.trim(), imagemUrl: $('e-img').value.trim(), mapaMentalUrl: $('e-mapa').value.trim(), revisao: $('e-rev').value.trim()
+  };
+}
+function atualizar() {
+  const q = lerForm(); const r = validarQuestao(q);
+  const dup = novo && dados.some(x => x.id === q.id) ? '<div class="m-er">ID já existe.</div>' : '';
+  $('msgs').innerHTML = dup + r.erros.map(e => `<div class="m-er">✖ ${esc(e)}</div>`).join('') + r.avisos.map(a => `<div class="m-wa">⚠ ${esc(a)}</div>`).join('') + (!r.erros.length && !r.avisos.length ? '<div class="m-ok">✔ Sem problemas.</div>' : '');
+  const alt = LETRAS.filter(l => q.opcoes[l]).map(l => `<div>${l}) ${esc(q.opcoes[l])}${q.resposta===l?' ✔':''}</div>`).join('');
+  $('prev').innerHTML = (q.textoApoio ? `<details open><summary>Texto de apoio</summary>${esc(q.textoApoio)}</details>` : '') + `<b>${esc(q.pergunta)}</b>` + (q.imagemUrl ? `<img src="${esc(q.imagemUrl)}" alt="">` : '') + `<div style="margin-top:8px">${alt}</div>` + (q.explicacao ? `<div class="m-wa" style="margin-top:8px">💡 ${esc(q.explicacao)}</div>` : '');
+}
+function abrir(q, ehNovo) {
+  editando = q.id; novo = ehNovo;
+  $('edit-titulo').textContent = ehNovo ? 'Nova questão' : `Editando #${q.id}`;
+  $('e-id').value = q.id; $('e-mat').value = q.materia || 'Língua Portuguesa'; $('e-inst').value = q.instituicao || ''; $('e-ano').value = q.ano || ''; $('e-serie').value = q.serie || '';
+  $('e-apoio').value = q.textoApoio || ''; $('e-perg').value = q.pergunta || ''; $('e-exp').value = q.explicacao || ''; $('e-img').value = q.imagemUrl || ''; $('e-mapa').value = q.mapaMentalUrl || ''; $('e-rev').value = q.revisao || '';
+  montarOpts(q); $('btn-del').classList.toggle('hidden', ehNovo);
+  $('lista-card').classList.add('hidden'); $('edit-card').classList.remove('hidden'); atualizar(); window.scrollTo(0, 0);
+}
+document.querySelectorAll('#edit-card input, #edit-card textarea, #edit-card select').forEach(el => el.addEventListener('input', atualizar));
+window.editar = id => abrir(JSON.parse(JSON.stringify(dados.find(q => q.id === id))), false);
+window.novaQuestao = () => abrir({ id: Math.max(0, ...dados.map(q => q.id)) + 1, opcoes: {}, materia: 'Língua Portuguesa', serie: '6º Ano' }, true);
+window.fechar = () => { $('edit-card').classList.add('hidden'); $('lista-card').classList.remove('hidden'); renderLista(); };
+window.aplicar = () => {
+  const q = lerForm(); const r = validarQuestao(q);
+  if (r.erros.length && !confirm('Esta questão tem ERROS e não aparecerá no simulado. Aplicar mesmo assim?')) return;
+  if (novo && dados.some(x => x.id === q.id)) { alert('Já existe uma questão com esse ID.'); return; }
+  if (!novo && q.id !== editando && dados.some(x => x.id === q.id)) { alert('Já existe uma questão com esse ID.'); return; }
+  const i = dados.findIndex(x => x.id === editando);
+  if (i >= 0 && !novo) dados[i] = q; else dados.push(q);
+  dados.sort((a, b) => a.id - b.id); fechar();
+};
+window.excluir = () => { if (confirm(`Excluir a questão #${editando}?`)) { dados = dados.filter(q => q.id !== editando); fechar(); } };
+
+const json = () => JSON.stringify(dados, null, 1) + '\n';
+function baixar(nome, texto, tipo) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([texto], { type: tipo })); a.download = nome; a.click(); }
+window.baixarJson = () => baixar('questoes.json', json(), 'application/json');
+window.baixarCsv = () => {
+  const cab = ['ID','Materia','Texto_Apoio','Pergunta','Opcao_A','Opcao_B','Opcao_C','Opcao_D','Opcao_E','Resposta_Correta','Instituição','Ano','Serie','Explicacao','Imagem_URL','Mapa_Mental_URL'];
+  baixar('Banco_Questoes.csv', escreverCSV([cab, ...dados.map(q => [q.id,q.materia,q.textoApoio,q.pergunta,q.opcoes.A,q.opcoes.B,q.opcoes.C,q.opcoes.D,q.opcoes.E,q.resposta,q.instituicao,q.ano,q.serie,q.explicacao,q.imagemUrl,q.mapaMentalUrl])]), 'text/csv');
+};
+
+window.abrirConfig = () => { const c = cfg(); $('c-repo').value = c.repo || 'diegocnfem-art/bancodequestoes'; $('c-token').value = c.token || ''; $('dlg').showModal(); };
+window.salvarConfig = () => { localStorage.setItem('bq-cfg', JSON.stringify({ repo: $('c-repo').value.trim(), token: $('c-token').value.trim() })); $('dlg').close(); };
+window.limparConfig = () => { localStorage.removeItem('bq-cfg'); $('c-token').value = ''; };
+const b64 = s => btoa(unescape(encodeURIComponent(s)));
+window.salvarGithub = async () => {
+  const c = cfg(); if (!c.token || !c.repo) { abrirConfig(); return; }
+  const bloq = validarTodas(dados).filter(r => r.erros.length);
+  if (bloq.length && !confirm(`${bloq.length} questão(ões) com ERROS. Salvar mesmo assim?`)) return;
+  const h = { Authorization: 'Bearer ' + c.token, Accept: 'application/vnd.github+json' };
+  const url = `https://api.github.com/repos/${c.repo}/contents/${ARQ}`;
+  $('status').textContent = 'Salvando…';
+  try {
+    const g = await fetch(url, { headers: h }); const sha = g.ok ? (await g.json()).sha : undefined;
+    if (!g.ok && g.status !== 404) throw new Error('Leitura falhou (' + g.status + '). Confira o token.');
+    const p = await fetch(url, { method: 'PUT', headers: h, body: JSON.stringify({ message: `Atualiza questões (${dados.length})`, content: b64(json()), sha }) });
+    if (!p.ok) throw new Error('Gravação falhou (' + p.status + '): ' + (await p.json()).message);
+    original = JSON.stringify(dados); $('status').textContent = '✅ Salvo no GitHub.'; renderLista();
+  } catch (e) { $('status').textContent = '❌ ' + e.message; }
+};
+window.addEventListener('beforeunload', e => { if (JSON.stringify(dados) !== original) { e.preventDefault(); e.returnValue = ''; } });
+carregar();
+</script>
+</body></html>

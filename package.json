@@ -1,0 +1,13 @@
+{
+  "name": "bancodequestoes",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Banco de questões do Simulado: dados em JSON, validação, SQLite e editor web.",
+  "scripts": {
+    "validar": "node scripts/validar.js",
+    "sqlite": "node scripts/build-sqlite.js",
+    "importar": "node scripts/importar-csv.js",
+    "exportar": "node scripts/exportar-csv.js"
+  }
+}
