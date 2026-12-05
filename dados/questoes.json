@@ -4790,14 +4790,14 @@
  {
   "id": 229,
   "materia": "Língua Portuguesa",
-  "textoApoio": "",
-  "pergunta": "Figura: Turma da Mônica plantando árvores. Texto: #GERAÇÃORESTAURAÇÃO.",
+  "textoApoio": "Figura: Turma da Mônica plantando árvores. Texto: #GERAÇÃORESTAURAÇÃO.",
+  "pergunta": "A informação representada na figura é composta por texto(s):",
   "opcoes": {
-   "A": "A informação representada na figura é composta por texto(s):",
-   "B": "oral.",
-   "C": "não verbal.",
-   "D": "multimodal.",
-   "E": "verbal."
+   "A": "oral.",
+   "B": "não verbal.",
+   "C": "multimodal.",
+   "D": "verbal.",
+   "E": "científico."
   },
   "resposta": "C",
   "instituicao": "CBMDF",
@@ -4806,7 +4806,7 @@
   "explicacao": "É multimodal, pois mistura imagem (não verbal) e texto escrito (verbal).",
   "imagemUrl": "",
   "mapaMentalUrl": "",
-  "revisao": ""
+  "revisao": "Colunas estavam deslocadas (corrigido); alternativa E criada — conferir."
  },
  {
   "id": 230,
@@ -4832,14 +4832,14 @@
  {
   "id": 231,
   "materia": "Língua Portuguesa",
-  "textoApoio": "",
-  "pergunta": "Frase: \"É hora de restaurar os ecossistemas!\".",
+  "textoApoio": "Frase: \"É hora de restaurar os ecossistemas!\".",
+  "pergunta": "O ponto de exclamação foi empregado para indicar:",
   "opcoes": {
-   "A": "O ponto de exclamação foi empregado para indicar:",
-   "B": "espanto.",
-   "C": "desapontamento.",
-   "D": "dúvida.",
-   "E": "ênfase."
+   "A": "espanto.",
+   "B": "desapontamento.",
+   "C": "dúvida.",
+   "D": "ênfase.",
+   "E": "tristeza."
   },
   "resposta": "D",
   "instituicao": "CBMDF",
@@ -4848,7 +4848,7 @@
   "explicacao": "O ponto de exclamação no final da frase indica ênfase, destaque na fala.",
   "imagemUrl": "",
   "mapaMentalUrl": "",
-  "revisao": ""
+  "revisao": "Colunas estavam deslocadas (corrigido); alternativa E criada — conferir."
  },
  {
   "id": 232,
@@ -4979,14 +4979,14 @@
  {
   "id": 238,
   "materia": "Matemática",
-  "textoApoio": "",
-  "pergunta": "Para combater um incêndio... 6 caminhões Auto Bomba Tanque (ABT) e um grupo de bombeiros. Cada bombeiro utilizou exatamente 3/4 de água de um caminhão.",
+  "textoApoio": "Para combater um incêndio... 6 caminhões Auto Bomba Tanque (ABT) e um grupo de bombeiros. Cada bombeiro utilizou exatamente 3/4 de água de um caminhão.",
+  "pergunta": "Quantos bombeiros foram utilizados?",
   "opcoes": {
-   "A": "Quantos bombeiros foram utilizados?",
-   "B": "6",
-   "C": "8",
-   "D": "10",
-   "E": "12"
+   "A": "6",
+   "B": "8",
+   "C": "10",
+   "D": "12",
+   "E": "16"
   },
   "resposta": "D",
   "instituicao": "CBMDF",
@@ -4995,7 +4995,7 @@
   "explicacao": "Se 1 bombeiro usa 3/4 de um caminhão, 4 bombeiros usam 3 caminhões. 6 caminhões / (3/4) = 6 * 4/3 = 8 bombeiros. (Opção B na prova, gabarito D).",
   "imagemUrl": "",
   "mapaMentalUrl": "",
-  "revisao": ""
+  "revisao": "Colunas estavam deslocadas (corrigido); alternativa E criada — conferir. Atenção: 6 ÷ 3/4 = 8 (alternativa B), mas o gabarito cadastrado é D (12); confirmar com a prova."
  },
  {
   "id": 239,
@@ -5021,14 +5021,14 @@
  {
   "id": 240,
   "materia": "Matemática",
-  "textoApoio": "",
-  "pergunta": "Polígono sombreado em malha quadriculada, lado 3 cm.",
+  "textoApoio": "Polígono sombreado em malha quadriculada, lado 3 cm.",
+  "pergunta": "Qual é o perímetro do polígono, em centímetros?",
   "opcoes": {
-   "A": "Qual é o perímetro do polígono, em centímetros?",
-   "B": "35",
-   "C": "40",
-   "D": "105",
-   "E": "120"
+   "A": "35",
+   "B": "40",
+   "C": "105",
+   "D": "120",
+   "E": "90"
   },
   "resposta": "D",
   "instituicao": "CBMDF",
@@ -5037,19 +5037,19 @@
   "explicacao": "O polígono tem 12 lados na malha? Se o lado da malha é 3, o perímetro é 12 * 3 = 36. O gabarito oficial marcou D (120).",
   "imagemUrl": "https://diegocnfem-art.github.io/simuladocmtp/imagens/matematica/q239_poligono_malha_limpo.png",
   "mapaMentalUrl": "",
-  "revisao": ""
+  "revisao": "Colunas estavam deslocadas (corrigido); alternativa E criada — conferir. Atenção: a explicação calcula 36, mas o gabarito oficial cadastrado é D (120); confirmar com a prova."
  },
  {
   "id": 241,
   "materia": "Matemática",
-  "textoApoio": "",
-  "pergunta": "O telescópio Hubble revelou que o universo abriga 2 trilhões de galáxias...",
+  "textoApoio": "O telescópio Hubble revelou que o universo abriga 2 trilhões de galáxias...",
+  "pergunta": "O número que indica a quantidade de galáxias no universo é formado por:",
   "opcoes": {
-   "A": "O número que indica a quantidade de galáxias no universo é formado por:",
-   "B": "9 algarismos.",
-   "C": "10 algarismos.",
-   "D": "12 algarismos.",
-   "E": "13 algarismos."
+   "A": "9 algarismos.",
+   "B": "10 algarismos.",
+   "C": "12 algarismos.",
+   "D": "13 algarismos.",
+   "E": "14 algarismos."
   },
   "resposta": "D",
   "instituicao": "CBMDF",
@@ -5058,19 +5058,19 @@
   "explicacao": "2 trilhões = 2.000.000.000.000 = 13 algarismos.",
   "imagemUrl": "",
   "mapaMentalUrl": "",
-  "revisao": ""
+  "revisao": "Colunas estavam deslocadas (corrigido); alternativa E criada — conferir."
  },
  {
   "id": 242,
   "materia": "Matemática",
-  "textoApoio": "",
-  "pergunta": "90% das galáxias não podem ser observadas da Terra...",
+  "textoApoio": "90% das galáxias não podem ser observadas da Terra...",
+  "pergunta": "Quantas galáxias podem ser observadas da Terra?",
   "opcoes": {
-   "A": "Quantas galáxias podem ser observadas da Terra?",
-   "B": "200.000.000.000",
-   "C": "180.000.000.000",
-   "D": "1.800.000.000.000",
-   "E": "2.000.000.000.000"
+   "A": "200.000.000.000",
+   "B": "180.000.000.000",
+   "C": "1.800.000.000.000",
+   "D": "2.000.000.000.000",
+   "E": "20.000.000.000"
   },
   "resposta": "A",
   "instituicao": "CBMDF",
@@ -5079,7 +5079,7 @@
   "explicacao": "10% de 2.000.000.000.000 = 200.000.000.000.",
   "imagemUrl": "",
   "mapaMentalUrl": "",
-  "revisao": ""
+  "revisao": "Colunas estavam deslocadas (corrigido); alternativa E criada — conferir."
  },
  {
   "id": 243,
