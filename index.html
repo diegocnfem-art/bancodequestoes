@@ -77,6 +77,8 @@ dialog{border:0;border-radius:10px;padding:18px;max-width:560px;width:94%}
     <button onclick="salvarGithub()" class="ok">💾 Salvar no GitHub</button>
     <button class="sec" onclick="baixarJson()">⬇ Baixar JSON</button>
     <button class="sec" onclick="baixarCsv()">⬇ Baixar CSV (planilha)</button>
+    <button class="sec" onclick="document.getElementById('arq-csv').click()">⬆ Importar CSV da planilha</button>
+    <input type="file" id="arq-csv" accept=".csv,text/csv" class="hidden">
   </div>
   <div class="status" id="status"></div>
 </div>
@@ -95,6 +97,7 @@ dialog{border:0;border-radius:10px;padding:18px;max-width:560px;width:94%}
 <script type="module">
 import { validarQuestao, validarTodas, serieNumero, LETRAS } from './src/validacao.js';
 import { escreverCSV } from './src/csv.js';
+import { csvParaQuestoes } from './src/importar.js';
 
 const ARQ = 'dados/questoes.json';
 let dados = [], original = '', limite = 40, editando = null, novo = false;
@@ -191,6 +194,16 @@ window.baixarCsv = () => {
   baixar('Banco_Questoes.csv', escreverCSV([cab, ...dados.map(q => [q.id,q.materia,q.textoApoio,q.pergunta,q.opcoes.A,q.opcoes.B,q.opcoes.C,q.opcoes.D,q.opcoes.E,q.resposta,q.instituicao,q.ano,q.serie,q.explicacao,q.imagemUrl,q.mapaMentalUrl])]), 'text/csv');
 };
 
+$('arq-csv').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  const novas = csvParaQuestoes(await f.text()); e.target.value = '';
+  if (!novas.length) { alert('Nenhuma questão encontrada. Confira se é o CSV da aba Banco_Questoes.'); return; }
+  const rel = validarTodas(novas);
+  const nErr = rel.filter(r => r.erros.length).length;
+  if (!confirm(novas.length + ' questões lidas (' + nErr + ' com erros).\nIsto SUBSTITUI as ' + dados.length + ' questões atuais (ainda precisa salvar). Continuar?')) return;
+  dados = novas.sort((a, b) => a.id - b.id); limite = 40; renderLista();
+  $('status').textContent = 'Importado: ' + novas.length + ' questões. Clique em Salvar no GitHub para gravar.';
+});
 window.abrirConfig = () => { const c = cfg(); $('c-repo').value = c.repo || 'diegocnfem-art/bancodequestoes'; $('c-token').value = c.token || ''; $('dlg').showModal(); };
 window.salvarConfig = () => { localStorage.setItem('bq-cfg', JSON.stringify({ repo: $('c-repo').value.trim(), token: $('c-token').value.trim() })); $('dlg').close(); };
 window.limparConfig = () => { localStorage.removeItem('bq-cfg'); $('c-token').value = ''; };
