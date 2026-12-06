@@ -23262,7 +23262,7 @@
     "instituicao": "CMCB (adaptada)",
     "ano": "2022",
     "serie": "6º Ano",
-    "explicacao": "2",
+    "explicacao": "Classe é um bloco de 3 algarismos, contado da direita para a esquerda. O número 32.000 se separa em dois blocos: [32] e [000]. Como são 2 blocos, o número tem 2 classes (1ª classe: unidades simples = 000; 2ª classe: milhares = 32). Atenção: não confunda classes com algarismos. 32.000 tem 5 algarismos, mas apenas 2 classes.",
     "imagemUrl": "https://diegocnfem-art.github.io/bancodequestoes/imagens/matematica/figura_q31_34_cmcb2022_esportes.png",
     "mapaMentalUrl": "",
     "revisao": "Alternativa E criada na padronização para 5 alternativas — conferir."
