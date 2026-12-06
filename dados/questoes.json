@@ -23430,7 +23430,7 @@
     "instituicao": "CMCB (adaptada)",
     "ano": "2022",
     "serie": "6º Ano",
-    "explicacao": "É um polígono côncavo.",
+    "explicacao": "A figura é um polígono côncavo. Um polígono é convexo quando qualquer reta ligando dois pontos de dentro dele fica sempre dentro da figura; é côncavo quando tem pelo menos um canto voltado para dentro (uma reentrância), de modo que uma reta ligando dois pontos da figura pode sair dela. Na figura, o contorno forma um vão na parte de baixo: o canto do meio aponta para dentro, e a reta entre a ponta de baixo e o lado direito passa fora da figura. Por isso não é convexo. Também não é regular (lados e ângulos diferentes) e é sim um polígono (figura fechada formada só por segmentos de reta).",
     "imagemUrl": "https://diegocnfem-art.github.io/bancodequestoes/imagens/matematica/figura_q28_poligono_grade.png",
     "mapaMentalUrl": "",
     "revisao": "Alternativa E criada na padronização para 5 alternativas — conferir."
