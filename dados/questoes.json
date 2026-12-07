@@ -22767,7 +22767,7 @@
     "id": 1085,
     "materia": "Língua Portuguesa",
     "textoApoio": "",
-    "pergunta": "Leia com atenção a conversa entre uma professora e duas alunas.\n— Quem gostou do conto que acabamos de ler? — perguntou a professora.\n— Eu achei a história engraçada — respondeu Bia.\n— Eu achei a história divertida — comentou Larissa.\nQual a relação existente entre as duas palavras em destaque: \"engraçada\" e \"divertida\"?",
+    "pergunta": "Leia com atenção a conversa entre uma professora e duas alunas.\n— Quem gostou do conto que acabamos de ler? — perguntou a professora.\n— Eu achei a história <u>engraçada</u> — respondeu Bia.\n— Eu achei a história <u>divertida</u> — comentou Larissa.\nQual a relação existente entre as duas palavras sublinhadas?",
     "opcoes": {
       "A": "relação de antonímia",
       "B": "relação de confirmação",
