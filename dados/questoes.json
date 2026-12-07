@@ -4875,22 +4875,22 @@
     "id": 233,
     "materia": "Língua Portuguesa",
     "textoApoio": "",
-    "pergunta": "quilometros e \"árvores\"...",
+    "pergunta": "Acerca da classificação de palavras quanto à tonicidade, assinale a alternativa correta.",
     "opcoes": {
-      "A": "Acerca da classificação de palavras quanto à tonicidade, assinale a alternativa correta.",
-      "B": "As palavras \"quilometros\" e \"árvores\" são acentuadas por serem paroxítonas.",
-      "C": "A palavra \"má\" recebe acento por ser uma palavra oxítona terminada em \"a\".",
-      "D": "A palavra \"distância\" é paroxítona acentuada por ser terminada em ditongo crescente.",
-      "E": "Em razão de ser uma palavra paroxítona, o vocábulo \"saúde\" é acentuado."
+      "A": "As palavras \"quilômetros\" e \"árvores\" são acentuadas por serem paroxítonas.",
+      "B": "A palavra \"má\" recebe acento por ser uma palavra oxítona terminada em \"a\".",
+      "C": "A palavra \"distância\" é paroxítona acentuada por ser terminada em ditongo crescente.",
+      "D": "Em razão de ser uma palavra paroxítona, o vocábulo \"saúde\" é acentuado.",
+      "E": "A palavra \"saúde\" é acentuada por ser oxítona terminada em \"e\"."
     },
     "resposta": "C",
     "instituicao": "CBMDF",
     "ano": "2024",
     "serie": "6º Ano",
-    "explicacao": "Distância é paroxítona terminada em ditongo crescente (ia).",
+    "explicacao": "\"Distância\" (dis-tân-cia) é paroxítona (a sílaba tônica é a penúltima) terminada em ditongo crescente (\"ia\"), por isso recebe acento. \"Quilômetros\" e \"árvores\" são proparoxítonas, e não paroxítonas.",
     "imagemUrl": "",
     "mapaMentalUrl": "",
-    "revisao": ""
+    "revisao": "Alternativas deslocadas corrigidas (enunciado estava na alternativa A). Alternativa E criada na padronização para 5 alternativas — conferir."
   },
   {
     "id": 234,
@@ -22767,7 +22767,7 @@
     "id": 1085,
     "materia": "Língua Portuguesa",
     "textoApoio": "",
-    "pergunta": "Leia com atenção a conversa entre uma professora e duas alunas.\n— Quem gostou do conto que acabamos de ler? — perguntou a professora.\n— Eu achei a história engraçada — respondeu Bia.\n— Eu achei a história divertida — comentou Larissa.\nQual a relação existente entre as duas palavras em destaque?",
+    "pergunta": "Leia com atenção a conversa entre uma professora e duas alunas.\n— Quem gostou do conto que acabamos de ler? — perguntou a professora.\n— Eu achei a história engraçada — respondeu Bia.\n— Eu achei a história divertida — comentou Larissa.\nQual a relação existente entre as duas palavras em destaque: \"engraçada\" e \"divertida\"?",
     "opcoes": {
       "A": "relação de antonímia",
       "B": "relação de confirmação",
@@ -22779,7 +22779,7 @@
     "instituicao": "CMCB",
     "ano": "2022",
     "serie": "6º Ano",
-    "explicacao": "relação de sinonímia",
+    "explicacao": "\"Engraçada\" e \"divertida\" têm sentidos semelhantes nesse contexto. Palavras de significado parecido têm relação de sinonímia.",
     "imagemUrl": "",
     "mapaMentalUrl": "",
     "revisao": "Alternativa E criada na padronização para 5 alternativas — conferir."
